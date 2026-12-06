@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A clean, responsive weather app with current conditions and a five-day forecast.">
+  <meta name="theme-color" content="#101b2d">
+  <title>SkyCast — Weather, at a glance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="SkyCast home"><span class="brand-mark" aria-hidden="true">☀</span><span>skycast<span class="brand-period">.</span></span></a>
+      <p class="topbar-note">YOUR WEATHER, SIMPLIFIED</p>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">WEATHER DASHBOARD</p>
+      <h1>Find your <span>forecast.</span></h1>
+      <p class="intro-copy">A little more clarity for whatever the day brings.</p>
+    </section>
+
+    <form class="search-form" id="search-form" role="search">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <label class="sr-only" for="city-input">Search for a city</label>
+      <input id="city-input" type="search" placeholder="Search city, e.g. Lagos" autocomplete="off" required>
+      <button class="search-button" type="submit">Search</button>
+      <button class="location-button" id="location-button" type="button" aria-label="Use my current location" title="Use my location">◎</button>
+    </form>
+
+    <p class="status-message" id="status-message" role="status" aria-live="polite">Search for a city to see its weather.</p>
+
+    <section class="weather-layout" id="weather-content" aria-label="Weather information" hidden>
+      <article class="current-card">
+        <div class="current-top">
+          <div><p class="card-label">CURRENT WEATHER</p><h2 id="city-name">—</h2><p class="date-line" id="current-date">—</p></div>
+          <span class="weather-symbol" id="current-icon" aria-hidden="true">☀</span>
+        </div>
+        <div class="temperature-row">
+          <p class="temperature" id="current-temp">--<span>°C</span></p>
+          <div class="condition-block"><p id="current-condition">—</p><span id="feels-like">Feels like --°</span></div>
+        </div>
+        <div class="current-divider"></div>
+        <div class="details-grid">
+          <div class="detail-item"><span class="detail-icon">💧</span><div><span class="detail-label">Humidity</span><strong id="humidity">--%</strong></div></div>
+          <div class="detail-item"><span class="detail-icon">💨</span><div><span class="detail-label">Wind speed</span><strong id="wind-speed">-- km/h</strong></div></div>
+          <div class="detail-item"><span class="detail-icon">🌡</span><div><span class="detail-label">Pressure</span><strong id="pressure">-- hPa</strong></div></div>
+          <div class="detail-item"><span class="detail-icon">☀</span><div><span class="detail-label">UV index</span><strong id="uv-index">--</strong></div></div>
+        </div>
+      </article>
+
+      <aside class="side-card">
+        <div class="side-card-heading"><div><p class="card-label">DAYLIGHT</p><h3>Today's outlook</h3></div></div>
+        <div class="sun-times">
+          <div><span class="sun-icon">🌅</span><span class="detail-label">Sunrise</span><strong id="sunrise">--:--</strong></div>
+          <div><span class="sun-icon">🌇</span><span class="detail-label">Sunset</span><strong id="sunset">--:--</strong></div>
+        </div>
+        <div class="tip-box"><span>✦</span><p id="weather-tip">Your forecast is ready. Have a lovely day!</p></div>
+      </aside>
+
+      <section class="forecast-section">
+        <div class="section-heading"><div><p class="card-label">PLAN AHEAD</p><h3>5-day forecast</h3></div><span class="forecast-unit">DAILY OUTLOOK</span></div>
+        <div class="forecast-grid" id="forecast-grid"></div>
+      </section>
+    </section>
+
+    <footer><span>Made for curious skies.</span><span>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></span></footer>
+  </main>
+   <footer class="app-footer">
+    Made with ❤️ by Abraham Zion
+</footer>
+</body>
+</html><!-- Abraham Zion test -->
